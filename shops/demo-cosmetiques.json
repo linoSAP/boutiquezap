@@ -1,11 +1,11 @@
 {
   "slug": "demo-cosmetiques",
-  "name": "Nature Éclat Beauté",
+  "name": "Karité d'Or",
   "tagline": "Soins naturels pour la peau et les cheveux",
-  "whatsapp": "237600000000",
-  "accent": "#047857",
-  "deliveryNote": "Livraison partout au Cameroun, expédition en agence.",
-  "paymentNote": "Paiement Mobile Money avant expédition.",
+  "whatsapp": "237695749209",
+  "accent": "#1F6F4A",
+  "deliveryNote": "Livraison partout au Cameroun, envoi par agence.",
+  "paymentNote": "Paiement Mobile Money avant l'expédition.",
   "demo": true,
   "products": [
     {
@@ -56,5 +56,6 @@
       "description": "Gommage au café et sucre, peau douce dès la première utilisation.",
       "image": "/shops/demo-cosmetiques/gommage-corps.jpg"
     }
-  ]
+  ],
+  "pattern": "leaf"
 }

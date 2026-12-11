@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Minus, Plus, Send, ShoppingBag, Truck, Wallet, X } from "lucide-react";
 import { useCart } from "./CartProvider";
 import { formatPrice } from "@/lib/format";
 import { buildOrderMessage, whatsappLink } from "@/lib/whatsapp";
@@ -13,6 +14,18 @@ export function CartDrawer() {
   const [note, setNote] = useState("");
   const cur = shop.currency || "FCFA";
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open, setOpen]);
+
   function send() {
     const msg = buildOrderMessage(shop, lines, { name, address, note });
     track("InitiateCheckout", { value: total, currency: "XAF", num_items: lines.length });
@@ -22,32 +35,35 @@ export function CartDrawer() {
   if (!open) return null;
   return (
     <div className="overlay" onClick={() => setOpen(false)}>
-      <aside className="drawer" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Panier">
+      <aside className="drawer" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Panier">
         <div className="drawer-head">
           <h2>Votre panier</h2>
-          <button className="link" onClick={() => setOpen(false)}>
-            Fermer
+          <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Fermer le panier">
+            <X className="ico" aria-hidden />
           </button>
         </div>
 
         {lines.length === 0 ? (
-          <p className="muted">Votre panier est vide.</p>
+          <div className="empty-cart">
+            <ShoppingBag className="ico" aria-hidden />
+            <p>Votre panier est vide. Ajoutez un produit pour commencer.</p>
+          </div>
         ) : (
           <>
             <ul className="lines">
               {lines.map(({ product, qty }) => (
                 <li key={product.id}>
                   <img src={product.image} alt="" />
-                  <div className="grow">
-                    <strong>{product.name}</strong>
-                    <div className="muted">{formatPrice(product.price, cur)}</div>
+                  <div>
+                    <div className="nm">{product.name}</div>
+                    <div className="muted small">{formatPrice(product.price, cur)}</div>
                     <div className="qty">
-                      <button onClick={() => setQty(product.id, qty - 1)} aria-label="Moins">
-                        -
+                      <button onClick={() => setQty(product.id, qty - 1)} aria-label={`Retirer un ${product.name}`}>
+                        <Minus className="ico" aria-hidden />
                       </button>
                       <span>{qty}</span>
-                      <button onClick={() => setQty(product.id, qty + 1)} aria-label="Plus">
-                        +
+                      <button onClick={() => setQty(product.id, qty + 1)} aria-label={`Ajouter un ${product.name}`}>
+                        <Plus className="ico" aria-hidden />
                       </button>
                     </div>
                   </div>
@@ -67,7 +83,7 @@ export function CartDrawer() {
                 <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
               </label>
               <label>
-                Quartier / adresse de livraison
+                Quartier ou adresse de livraison
                 <input value={address} onChange={(e) => setAddress(e.target.value)} autoComplete="street-address" />
               </label>
               <label>
@@ -76,13 +92,24 @@ export function CartDrawer() {
               </label>
             </div>
 
-            {shop.deliveryNote ? <p className="muted small">{shop.deliveryNote}</p> : null}
-            {shop.paymentNote ? <p className="muted small">Paiement : {shop.paymentNote}</p> : null}
+            {shop.deliveryNote ? (
+              <p className="info-line">
+                <Truck className="ico" aria-hidden />
+                {shop.deliveryNote}
+              </p>
+            ) : null}
+            {shop.paymentNote ? (
+              <p className="info-line">
+                <Wallet className="ico" aria-hidden />
+                {shop.paymentNote}
+              </p>
+            ) : null}
 
-            <button className="cta" onClick={send}>
+            <button className="btn btn-block" onClick={send}>
+              <Send className="ico" aria-hidden />
               Envoyer ma commande sur WhatsApp
             </button>
-            <button className="link center" onClick={clear}>
+            <button className="text-btn" onClick={clear}>
               Vider le panier
             </button>
           </>

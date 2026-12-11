@@ -29,7 +29,7 @@ Produit épuisé : ajoute `"inStock": false` sur le produit.
 - Attention : les conditions de Vercel réservent le plan Hobby à un usage non commercial. À vérifier, et passer en Pro dès que les ventes arrivent.
 
 ## Avant de lancer les pubs
-- Les 3 démos (`demo-mode`, `demo-patisserie`, `demo-cosmetiques`) ont des visuels provisoires : remplace-les par de vraies photos (mêmes noms de fichiers) ou régénère avec `node scripts/make-demos.mjs`.
+- Les 3 démos (`demo-mode`, `demo-patisserie`, `demo-cosmetiques`) ont des illustrations vectorielles : remplace-les par de vraies photos (mêmes noms de fichiers) ou régénère avec `node scripts/make-art.mjs`.
 - Dans les 3 fichiers `shops/demo-*.json`, mets TON numéro WhatsApp dans `whatsapp` : un prospect qui teste une commande t'écrit directement, c'est ton meilleur argument de vente.
 - Change le nom du service dans `lib/config.ts` (`SERVICE_NAME`) ainsi que les prix si besoin.
 

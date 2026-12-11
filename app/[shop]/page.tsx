@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { MessageCircle, Truck, Wallet } from "lucide-react";
 import { getShop } from "@/lib/shops";
 import { ProductGrid } from "@/components/ProductGrid";
 
@@ -19,12 +20,30 @@ export default async function ShopPage({ params }: { params: Promise<{ shop: str
   const { shop: slug } = await params;
   const shop = getShop(slug);
   if (!shop) notFound();
+  const pattern = shop.pattern || "sun";
   return (
     <>
-      <section className="hero">
-        <h1>{shop.name}</h1>
-        {shop.tagline ? <p className="muted">{shop.tagline}</p> : null}
-        {shop.demo ? <p className="demo-tag">Boutique de démonstration</p> : null}
+      <section className="banner">
+        <div className="wrap">
+          <h1>{shop.name}</h1>
+          {shop.tagline ? <p className="tag">{shop.tagline}</p> : null}
+          <div className="facts">
+            <span>
+              <MessageCircle className="ico" aria-hidden /> Commande sur WhatsApp
+            </span>
+            {shop.deliveryNote ? (
+              <span>
+                <Truck className="ico" aria-hidden /> Livraison
+              </span>
+            ) : null}
+            {shop.paymentNote ? (
+              <span>
+                <Wallet className="ico" aria-hidden /> Mobile Money
+              </span>
+            ) : null}
+          </div>
+        </div>
+        <div className="wax-band" style={{ backgroundImage: `url(/patterns/wax-${pattern}.svg)` }} aria-hidden />
       </section>
       <ProductGrid products={shop.products} slug={shop.slug} currency={shop.currency} />
     </>

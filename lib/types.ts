@@ -13,7 +13,8 @@ export type Shop = {
   name: string;
   tagline?: string;
   whatsapp: string; // format international sans +, ex: 237699000000
-  accent?: string; // couleur principale, ex: #c2410c
+  accent?: string; // couleur principale, ex: #c2410c (assez foncée pour du texte blanc)
+  pattern?: "sun" | "indigo" | "rose" | "leaf" | "terre"; // motif wax de la bannière
   logo?: string;
   currency?: string; // défaut FCFA
   deliveryNote?: string;

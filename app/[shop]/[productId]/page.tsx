@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllShops, getShop } from "@/lib/shops";
 import { formatPrice } from "@/lib/format";
+import { ArrowLeft, MessageCircle, Truck, Wallet } from "lucide-react";
 import { AddToCart } from "@/components/AddToCart";
 
 export const dynamicParams = false;
@@ -34,35 +35,56 @@ export default async function ProductPage({ params }: P) {
   const others = shop.products.filter((x) => x.id !== p.id).slice(0, 4);
 
   return (
-    <>
-      <Link href={`/${shop.slug}`} className="back">
-        Retour à la boutique
+    <div className="wrap">
+      <Link href={`/${shop.slug}`} className="crumb">
+        <ArrowLeft className="ico" aria-hidden /> Toute la boutique
       </Link>
       <div className="product">
-        <img src={p.image} alt={p.name} className="product-img" />
-        <div className="product-info">
+        <div className="photo">
+          <img src={p.image} alt={p.name} />
+        </div>
+        <div>
           <h1>{p.name}</h1>
-          <div className="price big">{formatPrice(p.price, shop.currency)}</div>
-          {p.description ? <p>{p.description}</p> : null}
+          <div className="price">{formatPrice(p.price, shop.currency)}</div>
+          {p.description ? <p className="desc">{p.description}</p> : null}
+          <div className="notes">
+            {shop.deliveryNote ? (
+              <div>
+                <Truck className="ico" aria-hidden /> {shop.deliveryNote}
+              </div>
+            ) : null}
+            {shop.paymentNote ? (
+              <div>
+                <Wallet className="ico" aria-hidden /> {shop.paymentNote}
+              </div>
+            ) : null}
+            <div>
+              <MessageCircle className="ico" aria-hidden /> Votre commande est confirmée avec le vendeur sur WhatsApp.
+            </div>
+          </div>
           <AddToCart productId={p.id} inStock={p.inStock !== false} />
         </div>
       </div>
       {others.length > 0 && (
         <>
-          <h2 className="sub">Autres produits</h2>
+          <h2 className="sub">Dans la même boutique</h2>
           <div className="grid">
             {others.map((o) => (
-              <Link href={`/${shop.slug}/${o.id}`} className="card" key={o.id}>
-                <img src={o.image} alt={o.name} loading="lazy" />
-                <div className="card-body">
-                  <span className="name">{o.name}</span>
-                  <span className="price">{formatPrice(o.price, shop.currency)}</span>
+              <article className="card" key={o.id}>
+                <Link href={`/${shop.slug}/${o.id}`} className="pic" aria-label={o.name}>
+                  <img src={o.image} alt={o.name} loading="lazy" />
+                </Link>
+                <div className="info">
+                  <Link href={`/${shop.slug}/${o.id}`} className="name">
+                    {o.name}
+                  </Link>
+                  <div className="price">{formatPrice(o.price, shop.currency)}</div>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         </>
       )}
-    </>
+    </div>
   );
 }

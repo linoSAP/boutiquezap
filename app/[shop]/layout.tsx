@@ -25,17 +25,26 @@ export default async function ShopLayout({
   if (!shop) notFound();
 
   return (
-    <div className="shop" style={{ ["--accent" as string]: shop.accent || "#15803d" }}>
+    <div className="shop" style={{ ["--accent" as string]: shop.accent || "#1e7a52" }}>
       <CartProvider shop={shop}>
         <MetaPixel pixelId={shop.metaPixelId} />
+        {shop.demo ? (
+          <div className="demo-strip">
+            Boutique de démonstration. Vos tests de commande arrivent chez {SERVICE_NAME}. <Link href="/#offres">Je veux la mienne</Link>
+          </div>
+        ) : null}
         <ShopHeader />
-        <main className="wrap">{children}</main>
+        <div className="shop-main">{children}</div>
         <footer className="foot">
-          {shop.facebook ? <a href={shop.facebook} target="_blank" rel="noopener">Facebook</a> : null}
-          {shop.instagram ? <a href={shop.instagram} target="_blank" rel="noopener">Instagram</a> : null}
-          <span className="muted small">
-            Boutique créée avec <Link href="/">{SERVICE_NAME}</Link>
-          </span>
+          <div className="wrap">
+            <span className="muted">
+              Commandes confirmées sur WhatsApp. Boutique créée avec <Link href="/">{SERVICE_NAME}</Link>
+            </span>
+            <span>
+              {shop.facebook ? <a href={shop.facebook} target="_blank" rel="noopener">Facebook</a> : null}{" "}
+              {shop.instagram ? <a href={shop.instagram} target="_blank" rel="noopener">Instagram</a> : null}
+            </span>
+          </div>
         </footer>
         <CartDrawer />
       </CartProvider>

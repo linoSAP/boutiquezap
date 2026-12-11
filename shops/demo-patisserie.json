@@ -1,11 +1,11 @@
 {
   "slug": "demo-patisserie",
   "name": "Douceurs de Yaoundé",
-  "tagline": "Gâteaux et buffets pour toutes vos fêtes",
-  "whatsapp": "237600000000",
-  "accent": "#b45309",
+  "tagline": "Gâteaux, buffets et jus maison pour toutes vos fêtes",
+  "whatsapp": "237695749209",
+  "accent": "#A8500B",
   "deliveryNote": "Commande 48h à l'avance. Livraison à Yaoundé.",
-  "paymentNote": "Avance de 50 % par Mobile Money pour confirmer la commande.",
+  "paymentNote": "Avance de 50 % par Mobile Money pour confirmer.",
   "demo": true,
   "products": [
     {
@@ -56,5 +56,6 @@
       "description": "Jus naturel gingembre, bissap ou ananas.",
       "image": "/shops/demo-patisserie/jus-maison-5l.jpg"
     }
-  ]
+  ],
+  "pattern": "terre"
 }

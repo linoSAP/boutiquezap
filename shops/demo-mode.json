@@ -1,11 +1,11 @@
 {
   "slug": "demo-mode",
   "name": "Chic Avenue",
-  "tagline": "Mode femme et homme, livraison à Yaoundé et Douala",
-  "whatsapp": "237600000000",
-  "accent": "#be185d",
+  "tagline": "Mode femme et homme, livrée à Yaoundé et Douala",
+  "whatsapp": "237695749209",
+  "accent": "#A3154F",
   "deliveryNote": "Livraison à Yaoundé et Douala sous 24 à 48h.",
-  "paymentNote": "Orange Money ou MTN MoMo à la livraison ou avant.",
+  "paymentNote": "Orange Money ou MTN MoMo, avant ou à la livraison.",
   "demo": true,
   "products": [
     {
@@ -56,5 +56,6 @@
       "description": "Sac à main spacieux, plusieurs coloris.",
       "image": "/shops/demo-mode/sac-main-cuir.jpg"
     }
-  ]
+  ],
+  "pattern": "rose"
 }
