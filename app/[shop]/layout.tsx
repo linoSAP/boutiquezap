@@ -30,7 +30,7 @@ export default async function ShopLayout({
         <MetaPixel pixelId={shop.metaPixelId} />
         {shop.demo ? (
           <div className="demo-strip">
-            Boutique de démonstration. Vos tests de commande arrivent chez {SERVICE_NAME}. <Link href="/#offres">Je veux la mienne</Link>
+            Boutique de démonstration : ici, les commandes de test arrivent chez {SERVICE_NAME}. Dans une vraie boutique, elles arrivent sur le WhatsApp du vendeur. <Link href="/#offres">Je veux la mienne</Link>
           </div>
         ) : null}
         <ShopHeader />

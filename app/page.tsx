@@ -2,8 +2,10 @@ import Link from "next/link";
 import { Check, ChevronRight, MessageCircle, Phone, ShieldCheck, Smartphone, Zap } from "lucide-react";
 import { getAllShops, getShop } from "@/lib/shops";
 import { formatPrice } from "@/lib/format";
-import { MAINTENANCE_PRICE, OFFERS, SERVICE_NAME, SERVICE_PHONE_DISPLAY, SERVICE_WHATSAPP } from "@/lib/config";
+import { MAINTENANCE_PRICE, OFFERS, SERVICE_NAME, SERVICE_PHONE_DISPLAY, SERVICE_PIXEL_ID, SERVICE_WHATSAPP } from "@/lib/config";
 import { whatsappLink } from "@/lib/whatsapp";
+import { WaLink } from "@/components/WaLink";
+import { MetaPixel } from "@/components/MetaPixel";
 
 const FAQ = [
   {
@@ -13,6 +15,10 @@ const FAQ = [
   {
     q: "Dois-je savoir utiliser un ordinateur ?",
     a: "Non. Vous m'envoyez les photos, les noms et les prix de vos produits sur WhatsApp. Je m'occupe de tout le reste.",
+  },
+  {
+    q: "Sur quel WhatsApp arrivent les commandes ?",
+    a: "Sur le vôtre, celui de votre boutique. Chaque boutique est reliée au numéro de son vendeur. Nous ne voyons ni ne recevons jamais vos commandes.",
   },
   {
     q: "Comment la commande arrive-t-elle ?",
@@ -44,6 +50,7 @@ export default function Home() {
 
   return (
     <>
+      <MetaPixel pixelId={SERVICE_PIXEL_ID} />
       <header className="site-head">
         <div className="wrap">
           <Link href="/" className="logo" aria-label={SERVICE_NAME}>
@@ -55,9 +62,9 @@ export default function Home() {
             </svg>
             {SERVICE_NAME}
           </Link>
-          <a className="btn btn-sun btn-sm" href={contact}>
+          <WaLink className="btn btn-sun btn-sm" href={contact} label="header">
             <MessageCircle className="ico" aria-hidden /> Nous écrire
-          </a>
+          </WaLink>
         </div>
       </header>
 
@@ -70,9 +77,9 @@ export default function Home() {
               commande déjà rédigé. Prête en 48 heures, dès {formatPrice(OFFERS[0].price)}.
             </p>
             <div className="cta-row">
-              <a className="btn btn-sun" href={contact}>
+              <WaLink className="btn btn-sun" href={contact} label="hero">
                 <MessageCircle className="ico" aria-hidden /> Je veux ma boutique
-              </a>
+              </WaLink>
               <a className="btn btn-ghost" href="#demos">
                 Voir une boutique de démo
               </a>
@@ -199,9 +206,9 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <a className="btn" href={wa(`Bonjour, je choisis le pack ${o.name} pour ma boutique.`)}>
+                <WaLink className="btn" href={wa(`Bonjour, je choisis le pack ${o.name} pour ma boutique.`)} label={`pack-${o.name}`}>
                   Choisir {o.name}
-                </a>
+                </WaLink>
               </div>
             ))}
           </div>
@@ -236,9 +243,9 @@ export default function Home() {
           <h2>Votre boutique peut être en ligne cette semaine.</h2>
           <p>Écrivez-nous sur WhatsApp avec ce que vous vendez. On vous répond le jour même.</p>
           <div className="cta-row">
-            <a className="btn btn-sun" href={contact}>
+            <WaLink className="btn btn-sun" href={contact} label="final">
               <MessageCircle className="ico" aria-hidden /> Écrire sur WhatsApp
-            </a>
+            </WaLink>
             <a className="tel" href={`tel:+${SERVICE_WHATSAPP}`}>
               <Phone className="ico" aria-hidden style={{ display: "inline", verticalAlign: "-0.15em" }} /> {SERVICE_PHONE_DISPLAY}
             </a>

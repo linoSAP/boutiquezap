@@ -25,7 +25,7 @@ Produit épuisé : ajoute `"inStock": false` sur le produit.
 
 ## Mise en ligne
 - Dépôt GitHub, puis import dans Vercel.
-- Variables d'environnement : `NEXT_PUBLIC_SITE_URL` (URL publique, sert aux aperçus Facebook et WhatsApp) et `NEXT_PUBLIC_SERVICE_WHATSAPP` (ton numéro pour la page de vente).
+- Variables d'environnement (toutes optionnelles, des valeurs par défaut existent sauf l'URL) : `NEXT_PUBLIC_SITE_URL` (URL publique, sert aux aperçus Facebook et WhatsApp) et `NEXT_PUBLIC_SERVICE_WHATSAPP` (ton numéro pour la page de vente, par défaut +237 6 95 74 92 09) et `NEXT_PUBLIC_SERVICE_PIXEL_ID` (pixel Meta de la page de vente, pour mesurer les clics WhatsApp des pubs). Les statistiques de visites passent par Vercel Analytics, à activer dans l'onglet Analytics du projet.
 - Attention : les conditions de Vercel réservent le plan Hobby à un usage non commercial. À vérifier, et passer en Pro dès que les ventes arrivent.
 
 ## Avant de lancer les pubs

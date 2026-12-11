@@ -2,6 +2,8 @@
 export const SERVICE_NAME = "BoutiqueZap"; // nom provisoire, change-le ici
 export const SERVICE_WHATSAPP = process.env.NEXT_PUBLIC_SERVICE_WHATSAPP || "237695749209";
 export const SERVICE_PHONE_DISPLAY = "+237 6 95 74 92 09";
+// Pixel Meta de la page de vente (optionnel). Sans lui, le site fonctionne sans suivi publicitaire.
+export const SERVICE_PIXEL_ID = process.env.NEXT_PUBLIC_SERVICE_PIXEL_ID || "";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const OFFERS = [
