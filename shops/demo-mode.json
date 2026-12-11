@@ -1,0 +1,60 @@
+{
+  "slug": "demo-mode",
+  "name": "Chic Avenue",
+  "tagline": "Mode femme et homme, livraison à Yaoundé et Douala",
+  "whatsapp": "237600000000",
+  "accent": "#be185d",
+  "deliveryNote": "Livraison à Yaoundé et Douala sous 24 à 48h.",
+  "paymentNote": "Orange Money ou MTN MoMo à la livraison ou avant.",
+  "demo": true,
+  "products": [
+    {
+      "id": "robe-satin-rouge",
+      "name": "Robe satin rouge",
+      "price": 18000,
+      "category": "Robes",
+      "description": "Robe en satin, coupe élégante, idéale pour les fêtes.",
+      "image": "/shops/demo-mode/robe-satin-rouge.jpg"
+    },
+    {
+      "id": "ensemble-pagne",
+      "name": "Ensemble pagne moderne",
+      "price": 25000,
+      "category": "Pagne",
+      "description": "Ensemble haut et jupe en pagne wax, sur mesure possible.",
+      "image": "/shops/demo-mode/ensemble-pagne.jpg"
+    },
+    {
+      "id": "chemise-lin",
+      "name": "Chemise en lin homme",
+      "price": 12000,
+      "category": "Homme",
+      "description": "Chemise légère en lin, plusieurs tailles disponibles.",
+      "image": "/shops/demo-mode/chemise-lin.jpg"
+    },
+    {
+      "id": "robe-soiree-noire",
+      "name": "Robe de soirée noire",
+      "price": 30000,
+      "category": "Robes",
+      "description": "Robe longue pour mariages et réveillons.",
+      "image": "/shops/demo-mode/robe-soiree-noire.jpg"
+    },
+    {
+      "id": "costume-slim",
+      "name": "Costume slim 2 pièces",
+      "price": 55000,
+      "category": "Homme",
+      "description": "Costume ajusté, veste et pantalon.",
+      "image": "/shops/demo-mode/costume-slim.jpg"
+    },
+    {
+      "id": "sac-main-cuir",
+      "name": "Sac à main simili cuir",
+      "price": 15000,
+      "category": "Accessoires",
+      "description": "Sac à main spacieux, plusieurs coloris.",
+      "image": "/shops/demo-mode/sac-main-cuir.jpg"
+    }
+  ]
+}

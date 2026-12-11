@@ -1,0 +1,60 @@
+{
+  "slug": "demo-cosmetiques",
+  "name": "Nature Éclat Beauté",
+  "tagline": "Soins naturels pour la peau et les cheveux",
+  "whatsapp": "237600000000",
+  "accent": "#047857",
+  "deliveryNote": "Livraison partout au Cameroun, expédition en agence.",
+  "paymentNote": "Paiement Mobile Money avant expédition.",
+  "demo": true,
+  "products": [
+    {
+      "id": "beurre-karite",
+      "name": "Beurre de karité pur",
+      "price": 4000,
+      "category": "Corps",
+      "description": "Beurre de karité brut, 250 g, hydratation intense.",
+      "image": "/shops/demo-cosmetiques/beurre-karite.jpg"
+    },
+    {
+      "id": "huile-ricin",
+      "name": "Huile de ricin noire",
+      "price": 5000,
+      "category": "Cheveux",
+      "description": "Huile pour pousse et fortification des cheveux, 120 ml.",
+      "image": "/shops/demo-cosmetiques/huile-ricin.jpg"
+    },
+    {
+      "id": "savon-noir",
+      "name": "Savon noir africain",
+      "price": 2500,
+      "category": "Corps",
+      "description": "Savon noir traditionnel, nettoie et exfolie en douceur.",
+      "image": "/shops/demo-cosmetiques/savon-noir.jpg"
+    },
+    {
+      "id": "serum-visage",
+      "name": "Sérum éclat visage",
+      "price": 9000,
+      "category": "Visage",
+      "description": "Sérum au citron et vitamine C, 30 ml.",
+      "image": "/shops/demo-cosmetiques/serum-visage.jpg"
+    },
+    {
+      "id": "pack-cheveux",
+      "name": "Pack soins cheveux crépus",
+      "price": 18000,
+      "category": "Cheveux",
+      "description": "Shampoing, masque et huile, routine complète.",
+      "image": "/shops/demo-cosmetiques/pack-cheveux.jpg"
+    },
+    {
+      "id": "gommage-corps",
+      "name": "Gommage corps café",
+      "price": 6000,
+      "category": "Corps",
+      "description": "Gommage au café et sucre, peau douce dès la première utilisation.",
+      "image": "/shops/demo-cosmetiques/gommage-corps.jpg"
+    }
+  ]
+}

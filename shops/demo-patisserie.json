@@ -1,0 +1,60 @@
+{
+  "slug": "demo-patisserie",
+  "name": "Douceurs de Yaoundé",
+  "tagline": "Gâteaux et buffets pour toutes vos fêtes",
+  "whatsapp": "237600000000",
+  "accent": "#b45309",
+  "deliveryNote": "Commande 48h à l'avance. Livraison à Yaoundé.",
+  "paymentNote": "Avance de 50 % par Mobile Money pour confirmer la commande.",
+  "demo": true,
+  "products": [
+    {
+      "id": "gateau-anniversaire",
+      "name": "Gâteau d'anniversaire",
+      "price": 20000,
+      "category": "Gâteaux",
+      "description": "Gâteau personnalisé, 10 à 12 parts, message au choix.",
+      "image": "/shops/demo-patisserie/gateau-anniversaire.jpg"
+    },
+    {
+      "id": "gateau-mariage",
+      "name": "Pièce montée mariage",
+      "price": 120000,
+      "category": "Gâteaux",
+      "description": "Pièce montée sur 3 étages, sur devis selon le nombre d'invités.",
+      "image": "/shops/demo-patisserie/gateau-mariage.jpg"
+    },
+    {
+      "id": "plateau-beignets",
+      "name": "Plateau de beignets (50)",
+      "price": 10000,
+      "category": "Buffet",
+      "description": "50 beignets frais, parfaits pour réunions et cérémonies.",
+      "image": "/shops/demo-patisserie/plateau-beignets.jpg"
+    },
+    {
+      "id": "mini-pizzas",
+      "name": "Mini pizzas (30)",
+      "price": 15000,
+      "category": "Buffet",
+      "description": "30 mini pizzas garnies, livrées chaudes.",
+      "image": "/shops/demo-patisserie/mini-pizzas.jpg"
+    },
+    {
+      "id": "cupcakes-12",
+      "name": "Boîte de 12 cupcakes",
+      "price": 9000,
+      "category": "Gâteaux",
+      "description": "12 cupcakes décorés, parfums assortis.",
+      "image": "/shops/demo-patisserie/cupcakes-12.jpg"
+    },
+    {
+      "id": "jus-maison-5l",
+      "name": "Jus maison 5 litres",
+      "price": 6000,
+      "category": "Boissons",
+      "description": "Jus naturel gingembre, bissap ou ananas.",
+      "image": "/shops/demo-patisserie/jus-maison-5l.jpg"
+    }
+  ]
+}
